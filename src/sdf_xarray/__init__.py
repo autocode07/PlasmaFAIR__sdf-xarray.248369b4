@@ -100,20 +100,9 @@ def make_time_dims(path_glob):
     # Give each set of times a unique name
     time_dims = {}
     count = 0
-    for t in times_count:
-        time_dims[f"time{count}"] = t
-        count += 1
 
     # Map each variable to the name of its time dimension
     var_times_map = {}
-    for key, value in vars_count.items():
-        v_tuple = tuple(value)
-        for time_name, time_dim in time_dims.items():
-            if v_tuple == time_dim:
-                var_times_map[key] = time_name
-                break
-        else:
-            raise ValueError(f"Didn't find time dim for {key!r} with {v_tuple}")
 
     return time_dims, var_times_map
 
