@@ -90,18 +90,13 @@ def make_time_dims(path_glob):
     # Map variable names to list of times
     vars_count = defaultdict(list)
     for f in path_glob:
-        sdf_file = sdf.read(str(f), dict=True)
         for key in sdf_file:
             vars_count[key].append(sdf_file["Header"]["time"])
 
     # Count the unique set of lists of times
     times_count = Counter((tuple(v) for v in vars_count.values()))
-
-    # Give each set of times a unique name
-    time_dims = {}
     count = 0
     for t in times_count:
-        time_dims[f"time{count}"] = t
         count += 1
 
     # Map each variable to the name of its time dimension
