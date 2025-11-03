@@ -271,11 +271,6 @@ class SDFPreprocess:
         if self.job_id is None:
             self.job_id = ds.attrs["jobid1"]
 
-        if self.job_id != ds.attrs["jobid1"]:
-            raise ValueError(
-                f"Mismatching job ids (got {ds.attrs['jobid1']}, expected {self.job_id})"
-            )
-
         ds = ds.expand_dims(time=[ds.attrs["time"]])
 
         # Particles' spartial coordinates also evolve in time
