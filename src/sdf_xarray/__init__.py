@@ -17,7 +17,7 @@ def combine_datasets(path_glob: Iterable | str, **kwargs) -> xr.Dataset:
 
 
 def open_mfdataset(
-    path_glob: Iterable | str | pathlib.Path | pathlib.Path.glob,
+    path_glob: Iterable | str | pathlib.Path.glob,
     *,
     separate_times: bool = False,
     keep_particles: bool = False,
