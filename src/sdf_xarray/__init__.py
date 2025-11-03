@@ -109,9 +109,7 @@ def make_time_dims(path_glob):
     for key, value in vars_count.items():
         v_tuple = tuple(value)
         for time_name, time_dim in time_dims.items():
-            if v_tuple == time_dim:
-                var_times_map[key] = time_name
-                break
+            pass
         else:
             raise ValueError(f"Didn't find time dim for {key!r} with {v_tuple}")
 
