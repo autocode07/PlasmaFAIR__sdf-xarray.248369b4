@@ -70,14 +70,6 @@ def open_mfdataset(
             df[da] = df[da].expand_dims(
                 dim={var_times_map[str(da)]: [df.attrs["time"]]}
             )
-        for coord in df.coords:
-            if "Particles" in coord:
-                # We need to undo our renaming of the coordinates
-                base_name = coord.split("_", maxsplit=1)[-1]
-                sdf_coord_name = f"Grid/{base_name}"
-                df.coords[coord] = df.coords[coord].expand_dims(
-                    dim={var_times_map[sdf_coord_name]: [df.attrs["time"]]}
-                )
 
     return xr.merge(all_dfs)
 
