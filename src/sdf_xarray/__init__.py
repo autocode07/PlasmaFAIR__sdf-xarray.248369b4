@@ -249,11 +249,6 @@ class SDFEntrypoint(BackendEntrypoint):
         magic_number = try_read_magic_number_from_path(filename_or_obj)
         if magic_number is not None:
             return magic_number.startswith(b"SDF1")
-
-        try:
-            _, ext = os.path.splitext(filename_or_obj)
-        except TypeError:
-            return False
         return ext in {".sdf", ".SDF"}
 
     description = "Use .sdf files in Xarray"
